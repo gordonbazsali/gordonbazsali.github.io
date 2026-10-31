@@ -472,5 +472,15 @@ body {
 
 .work-entry-detail--large {
   font-size: 1.3rem;
-  margin: 0;
+  margin: 0 0 20px;
+}
+.work-entry--link {
+  justify-content: center;
+  padding-top: 0;
+}
+
+.text-link {
+  color: inherit;
+  font-size: 1.1rem;
+  text-decoration: underline;
 }
