@@ -30,28 +30,28 @@
     </svg>
 
     <div class="row row--l" style="--dx:48.9%; --dy:12.9%">
-      <button class="role" type="button" aria-expanded="false">composer</button>
+      <a class="role" href="composer.html">composer</a>
       <nav class="links" aria-label="composer">
         <a href="recordings.html">recordings</a><span aria-hidden="true">|</span><a href="films.html">films</a><span aria-hidden="true">|</span><a href="performances.html">performances</a>
       </nav>
     </div>
 
     <div class="row row--r" style="--dx:51.25%; --dy:24.6%">
-      <button class="role" type="button" aria-expanded="false">instrumentalist</button>
+      <a class="role" href="instrumentalist.html">instrumentalist</a>
       <nav class="links" aria-label="instrumentalist">
         <a href="ensembles.html">ensembles</a><span aria-hidden="true">|</span><a href="schedule.html">schedule</a>
       </nav>
     </div>
 
     <div class="row row--l" style="--dx:48.75%; --dy:36.7%">
-      <button class="role" type="button" aria-expanded="false">multimedia artist</button>
+      <a class="role" href="multimedia-artist.html">multimedia artist</a>
       <nav class="links" aria-label="multimedia artist">
         <a href="gallery.html">gallery</a><span aria-hidden="true">|</span><a href="collabs.html">collabs</a>
       </nav>
     </div>
 
     <div class="row row--r" style="--dx:50.9%; --dy:49.2%">
-      <button class="role" type="button" aria-expanded="false">person</button>
+      <a class="role" href="person.html">person</a>
       <nav class="links" aria-label="person">
         <a href="bio.html">bio/CV</a><span aria-hidden="true">|</span><a href="https://gordon365in2026.blogspot.com/" target="_blank" rel="noopener noreferrer">blog</a><span aria-hidden="true">|</span><a href="gordonomicron.html">the gordonomicron</a><span aria-hidden="true">|</span><a href="contact.html">contact</a>
       </nav>
@@ -65,24 +65,26 @@
   </main>
 
   <script>
-    // Touch screens have no mouseover: tap a role to show its links, tap again to hide them.
-    if (matchMedia('(hover: none)').matches) {
-      const rows = document.querySelectorAll('.row');
-      rows.forEach(row => {
-        const role = row.querySelector('.role');
-        role.addEventListener('click', () => {
-          const wasOpen = row.classList.contains('open');
-          rows.forEach(r => {
-            r.classList.remove('open');
-            r.querySelector('.role').setAttribute('aria-expanded', 'false');
-          });
-          if (!wasOpen) {
-            row.classList.add('open');
-            role.setAttribute('aria-expanded', 'true');
-          }
+  // Touch screens have no mouseover: the first tap on a role shows its links, the second follows it.
+  if (matchMedia('(hover: none)').matches) {
+    const rows = document.querySelectorAll('.row');
+    rows.forEach(row => {
+      const role = row.querySelector('.role');
+      role.addEventListener('click', (e) => {
+        const wasOpen = row.classList.contains('open');
+        if (!wasOpen && role.tagName === 'A') e.preventDefault();
+        rows.forEach(r => {
+          r.classList.remove('open');
+          const b = r.querySelector('button.role');
+          if (b) b.setAttribute('aria-expanded', 'false');
         });
+        if (!wasOpen) {
+          row.classList.add('open');
+          if (role.tagName === 'BUTTON') role.setAttribute('aria-expanded', 'true');
+        }
       });
-    }
-  </script>
+    });
+  }
+</script>
 </body>
 </html>

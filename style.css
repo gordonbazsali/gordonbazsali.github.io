@@ -59,14 +59,14 @@ body {
 }
 
 .role {
-  padding-block: 1.5cqw;
+  text-decoration: none;padding-block: 1.5cqw;
   background: none;
   border: 0;
   font: inherit;
   font-weight: 700;
   font-size: 3.33cqw;
   color: inherit;
-  cursor: default;
+  cursor: pointer;
 }
 
 .row--l .role  { right: calc(100% - var(--dx)); padding-right: 1.2cqw; text-align: right; }
