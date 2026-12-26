@@ -1,6 +1,6 @@
 :root {
-  --text: #073763;   /* name and roles: dark blue 3 */
-  --line: #0b5394;   /* line: dark blue 2 */
+  --text: #073763;
+  --line: #0b5394;
 }
 
 * { box-sizing: border-box; }
@@ -15,8 +15,6 @@ body {
   color: var(--text);
 }
 
-/* The whole composition is a 4:3 stage. Every size below is in cqw
-   (1cqw = 1% of the stage width), so it scales as one piece. */
 .stage {
   container-type: inline-size;
   position: relative;
@@ -31,7 +29,6 @@ body {
   height: 100%;
 }
 
-/* ---------- name ---------- */
 .name {
   margin: 0;
   font-weight: 700;
@@ -43,14 +40,13 @@ body {
 .n2 { left: 51.25%;  top: 67%; }
 .n3 { right: 51.25%; top: 72.9%; }
 
-/* ---------- roles and their links ---------- */
 .row {
   position: absolute;
   left: 0;
   right: 0;
   top: var(--dy);
   height: 0;
-  pointer-events: none;   /* only the role and its links catch the mouse */
+  pointer-events: none;
 }
 
 .role, .links {
@@ -73,22 +69,22 @@ body {
   cursor: default;
 }
 
-/* The role and its links touch at the dot, so the mouse can cross between them. */
 .row--l .role  { right: calc(100% - var(--dx)); padding-right: 1.2cqw; text-align: right; }
-.row--l .links { left: var(--dx);               padding-left: 1.2cqw; }
+.row--l .links { left: var(--dx);               padding-left: 2.2cqw; }
 .row--r .role  { left: var(--dx);               padding-left: 1.2cqw; }
-.row--r .links { right: calc(100% - var(--dx)); padding-right: 1.2cqw; text-align: right; }
+.row--r .links { right: calc(100% - var(--dx)); padding-right: 2.2cqw; text-align: right; }
 
 .links {
   font-weight: 300;
   font-size: 1.67cqw;
   color: #000;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
+  visibility: hidden;
+  /* wait .6s after the mouse leaves, fade out over .3s, then switch off */
+  transition: opacity .3s ease .6s, visibility 0s linear .9s;
 }
 
-.links span { margin: 0 .7em; opacity: .6; }
+.links span { margin: 0 1em; opacity: .6; }
 
 .links a {
   display: inline-block;
@@ -104,13 +100,20 @@ body {
   transform: scale(1.25);
 }
 
-/* reveal: mouseover, keyboard focus, or a tap on touch screens */
 .row.open .links,
 .role:focus-visible ~ .links,
-.links:focus-within { opacity: 1; pointer-events: auto; }
+.links:focus-within {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .2s ease, visibility 0s;
+}
 
 @media (hover: hover) {
-  .row:hover .links { opacity: 1; pointer-events: auto; }
+  .row:hover .links {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .2s ease, visibility 0s;
+  }
 }
 
 .role:focus-visible,
@@ -119,7 +122,6 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------- phones: larger type, links wrap instead of running off the edge ---------- */
 @media (max-width: 700px) {
   .role  { font-size: 4.4cqw; }
   .links { font-size: 3cqw; white-space: normal; width: 44cqw; }

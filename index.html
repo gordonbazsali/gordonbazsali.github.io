@@ -13,7 +13,6 @@
 <body>
   <main class="stage">
 
-    <!-- the wavy line: four segments, thin at the top, thicker toward the name -->
     <svg class="spine" viewBox="0 0 960 720" aria-hidden="true">
       <g fill="none" stroke="#0b5394" stroke-linecap="round">
         <path stroke-width="1"   d="M469 93 C469 135 492 135 492 177"/>
@@ -30,7 +29,6 @@
       </g>
     </svg>
 
-    <!-- role on the left, links on the right -->
     <div class="row row--l" style="--dx:48.9%; --dy:12.9%">
       <button class="role" type="button" aria-expanded="false">composer</button>
       <nav class="links" aria-label="composer">
@@ -38,7 +36,6 @@
       </nav>
     </div>
 
-    <!-- role on the right, links on the left -->
     <div class="row row--r" style="--dx:51.25%; --dy:24.6%">
       <button class="role" type="button" aria-expanded="false">instrumentalist</button>
       <nav class="links" aria-label="instrumentalist">
@@ -68,7 +65,7 @@
   </main>
 
   <script>
-    // Touch screens have no mouseover: tap a role to show its links, tap again to hide.
+    // Touch screens have no mouseover: tap a role to show its links, tap again to hide them.
     if (matchMedia('(hover: none)').matches) {
       const rows = document.querySelectorAll('.row');
       rows.forEach(row => {
