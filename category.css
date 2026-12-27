@@ -38,14 +38,20 @@ body {
 .brand:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 .here {
-  margin: 0 0 0 .5em;
+  margin: 0;
   font-weight: 700;
   font-size: clamp(1.5rem, 2.9vw, 2.6rem);
   line-height: 1;
 }
 
+.cats .here:first-child { margin-left: .4em; } 
+
 .cats {
   font-size: clamp(.65rem, 1vw, .9rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
 }
 .cats span { margin: 0 1.3em; opacity: .6; }
 
